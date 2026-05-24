@@ -1,0 +1,453 @@
+---
+---
+
+<section class="hero" id="hero" aria-label="Apresentação do campeão Teemo">
+
+  <!-- Sharp background: official LoL splash art (no blur) -->
+  <div class="hero__bg" aria-hidden="true">
+    <img
+      src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Teemo_0.jpg"
+      alt=""
+      class="hero__bg-img"
+      fetchpriority="high"
+    />
+    <div class="hero__bg-overlay"></div>
+    <div class="hero__bg-vignette"></div>
+  </div>
+
+  <!-- Main content -->
+  <div class="hero__content container">
+
+    <!-- Single wide card: info (left) + model (right) -->
+    <div class="hero__card reveal">
+
+      <!-- Info column -->
+      <div class="hero__info-col">
+
+        <!-- Region badge -->
+        <div class="hero__region">
+          <span class="hero__region-dot" aria-hidden="true"></span>
+          Bandópolis · League of Legends
+        </div>
+
+        <!-- Name -->
+        <h1 class="hero__name">Teemo</h1>
+
+        <!-- Title -->
+        <p class="hero__title">O Explorador Veloz</p>
+
+        <!-- Divider -->
+        <div class="hero__divider" aria-hidden="true"></div>
+
+        <!-- Stats grid -->
+        <dl class="hero__stats">
+
+          <div class="hero__stat">
+            <dt>Função</dt>
+            <dd>
+              <span class="hero__stat-tag">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                Atirador
+              </span>
+              <span class="hero__stat-tag">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Mago
+              </span>
+            </dd>
+          </div>
+
+          <div class="hero__stat">
+            <dt>Dificuldade</dt>
+            <dd>
+              <div class="hero__difficulty" aria-label="Dificuldade: Média (2 de 3)">
+                <span class="hero__diff-dot hero__diff-dot--filled" aria-hidden="true"></span>
+                <span class="hero__diff-dot hero__diff-dot--filled" aria-hidden="true"></span>
+                <span class="hero__diff-dot" aria-hidden="true"></span>
+              </div>
+              <span class="hero__diff-label">Média</span>
+            </dd>
+          </div>
+
+          <div class="hero__stat">
+            <dt>Tipo de Dano</dt>
+            <dd>
+              <span class="hero__stat-tag hero__stat-tag--magic">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                Mágico
+              </span>
+            </dd>
+          </div>
+
+          <div class="hero__stat">
+            <dt>Estilo de Jogo</dt>
+            <dd>
+              <span class="hero__stat-tag hero__stat-tag--poison">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                Hit &amp; Run
+              </span>
+            </dd>
+          </div>
+
+        </dl>
+
+      </div><!-- /.hero__info-col -->
+
+      <!-- 3D Model column -->
+      <div class="hero__model-col" aria-label="Modelo 3D interativo de Teemo">
+        <model-viewer
+          src="/models/teemo.glb"
+          alt="Modelo 3D interativo de Teemo"
+          camera-controls
+          auto-rotate
+          auto-rotate-delay="500"
+          rotation-per-second="18deg"
+          shadow-intensity="0"
+          exposure="1.1"
+          environment-image="neutral"
+          class="hero__model-viewer"
+        ></model-viewer>
+      </div>
+
+    </div><!-- /.hero__card -->
+  </div>
+
+  <!-- Scroll arrow -->
+  <a href="#visao-geral" class="hero__scroll-arrow" aria-label="Rolar para baixo">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </a>
+
+</section>
+
+<style>
+  /* ── Shell ──────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    background: var(--bg-forest-deep);
+  }
+
+  /* ── Background (sharp, no blur) ───────────────────────── */
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .hero__bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 65% center;
+    filter: brightness(0.55) saturate(1.1);
+  }
+
+  .hero__bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      rgba(15, 20, 16, 0.72) 0%,
+      rgba(15, 20, 16, 0.38) 50%,
+      rgba(15, 20, 16, 0.18) 100%
+    );
+  }
+
+  .hero__bg-vignette {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      transparent 55%,
+      rgba(15, 20, 16, 0.95) 100%
+    );
+  }
+
+  /* ── Content area ───────────────────────────────────────── */
+  .hero__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding-top: 90px;
+    padding-bottom: var(--space-8);
+    width: 100%;
+  }
+
+  /* ── Single wide card ───────────────────────────────────── */
+  .hero__card {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 580px;
+    border-radius: var(--radius-xl);
+    background: rgba(15, 20, 16, 0.52);
+    backdrop-filter: blur(22px) saturate(1.5);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    border: 1px solid rgba(201, 162, 59, 0.2);
+    box-shadow:
+      0 8px 48px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+  }
+
+  /* ── 3D Model column ────────────────────────────────────── */
+  .hero__model-col {
+    position: relative;
+    min-height: 520px;
+  }
+
+  .hero__model-viewer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    --poster-color: transparent;
+  }
+
+  /* ── Info column ────────────────────────────────────────── */
+  .hero__info-col {
+    padding: var(--space-7) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: rgba(15, 20, 16, 0.25);
+  }
+
+  /* ── Region kicker ──────────────────────────────────────── */
+  .hero__region {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--teemo-olive);
+    margin-bottom: var(--space-4);
+  }
+
+  .hero__region-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--magic-poison);
+    flex-shrink: 0;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(127,181,57,0.6); }
+    50%       { box-shadow: 0 0 0 6px rgba(127,181,57,0); }
+  }
+
+  /* ── Name ───────────────────────────────────────────────── */
+  .hero__name {
+    font-size: clamp(56px, 8vw, 96px);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: 0.04em;
+    color: var(--teemo-gold);
+    text-shadow: 0 0 60px rgba(201,162,59,0.25), 0 4px 24px rgba(0,0,0,0.7);
+    margin-bottom: var(--space-3);
+  }
+
+  /* ── Subtitle ───────────────────────────────────────────── */
+  .hero__title {
+    font-family: var(--font-heading);
+    font-size: clamp(13px, 1.6vw, 18px);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-5);
+    padding-left: 2px;
+  }
+
+  /* ── Divider ────────────────────────────────────────────── */
+  .hero__divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(to right, var(--teemo-gold), transparent);
+    border-radius: var(--radius-pill);
+    margin-bottom: var(--space-5);
+  }
+
+  /* ── Stats grid ─────────────────────────────────────────── */
+  .hero__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3) var(--space-4);
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: rgba(42, 51, 34, 0.35);
+    border: 1px solid rgba(201, 162, 59, 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .hero__stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .hero__stat dt {
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+  }
+
+  .hero__stat dd {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    margin: 0;
+  }
+
+  /* Tag chips */
+  .hero__stat-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(201,162,59,0.1);
+    color: var(--teemo-gold-light);
+    border: 1px solid rgba(201,162,59,0.25);
+  }
+
+  .hero__stat-tag--magic {
+    background: rgba(46,111,214,0.12);
+    color: #7db4f7;
+    border-color: rgba(46,111,214,0.3);
+  }
+
+  .hero__stat-tag--poison {
+    background: rgba(127,181,57,0.12);
+    color: var(--magic-poison);
+    border-color: rgba(127,181,57,0.3);
+  }
+
+  /* Difficulty dots */
+  .hero__stat dd:has(.hero__difficulty) {
+    gap: var(--space-2);
+  }
+
+  .hero__difficulty {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .hero__diff-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--teemo-gold);
+    background: transparent;
+    transition: background 0.2s;
+  }
+
+  .hero__diff-dot--filled {
+    background: var(--teemo-gold);
+  }
+
+  .hero__diff-label {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--teemo-gold-light);
+  }
+
+  /* ── Scroll arrow ───────────────────────────────────────── */
+  .hero__scroll-arrow {
+    position: absolute;
+    bottom: var(--space-6);
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--text-muted);
+    z-index: 3;
+    animation: bounce-arrow 2.5s ease-in-out infinite;
+    transition: color 0.2s;
+  }
+
+  .hero__scroll-arrow:hover {
+    color: var(--teemo-gold);
+    text-decoration: none;
+  }
+
+  @keyframes bounce-arrow {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── Responsive ─────────────────────────────────────────── */
+  @media (max-width: 1000px) {
+    .hero__card {
+      grid-template-columns: 1fr;
+      grid-template-rows: 380px auto;
+    }
+
+    .hero__model-col {
+      min-height: unset;
+    }
+
+    .hero__info-col {
+      border-left: none;
+      border-top: 1px solid rgba(201, 162, 59, 0.1);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero__content {
+      padding-bottom: var(--space-7);
+    }
+
+    .hero__card {
+      grid-template-rows: 320px auto;
+      border-radius: var(--radius-lg);
+    }
+
+    .hero__info-col {
+      padding: var(--space-5) var(--space-4);
+    }
+
+    .hero__name {
+      font-size: clamp(52px, 18vw, 80px);
+    }
+
+    .hero__bg-overlay {
+      background: rgba(15, 20, 16, 0.55);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero__stats {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__card {
+      grid-template-rows: 280px auto;
+    }
+  }
+</style>

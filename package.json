@@ -1,0 +1,16 @@
+{
+  "name": "teemo-landing",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^4.16.0",
+    "embla-carousel": "^8.5.1",
+    "gsap": "^3.12.5",
+    "swiper": "^11.2.6"
+  }
+}

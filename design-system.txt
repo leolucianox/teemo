@@ -1,0 +1,63 @@
+Design System — Landing Page "Teemo, O Explorador Veloz"
+A estética visual do Teemo combina o verde militar/oliva do explorador-escoteiro, o dourado dos detalhes metálicos, o vermelho vibrante da gola e do nariz, e o azul elétrico do topete — tudo sobre fundos escuros e terrosos típicos da Fenda do Invocador. O Design System abaixo traduz isso para web mantendo legibilidade e foco em conversão.
+1. Cores
+Paleta Principal
+Cores que definem a identidade e devem dominar a página (fundos, header, áreas de destaque).
+TokenHexUso--teemo-olive#7B8A3FCor-assinatura (capacete). Header, faixas, blocos de destaque--teemo-olive-dark#4A5526Variação escura para profundidade e hover--bg-forest#1C2418Fundo principal escuro (Fenda do Invocador)--bg-forest-deep#0F1410Fundo de seções alternadas / footer
+Paleta Secundária
+Cores de personalidade e contraste — usadas em pontos focais, ícones e elementos de destaque moderado.
+TokenHexUso--teemo-gold#C9A23BDetalhes metálicos, bordas nobres, títulos de seção--teemo-gold-light#E8C766Brilho / highlights dourados--teemo-red#C0392BGola e nariz — cor do CTA principal--teemo-blue#2E6FD6Topete — acento frio, links e badges informativas
+Paleta de Suporte
+Neutros e estados funcionais para texto, bordas, formulários e feedback.
+TokenHexUso--text-primary#F2EFE4Texto sobre fundo escuro (off-white quente)--text-muted#A8AD98Texto secundário, legendas--surface#2A3322Fundo de cards--border-subtle#3D4A30Bordas discretas--success#5C9A3AConfirmação / "reserva feita"--danger#B33A2EErro de formulário--magic-poison#7FB539Acento "veneno tóxico" — barras de progresso, ênfase lúdica
+Sobre contraste: o vermelho #C0392B no CTA sobre fundo escuro funciona bem, mas teste o texto do botão em branco (#FFFFFF) para garantir contraste AA (≥4.5:1). O dourado #C9A23B não deve ser usado como texto de corpo sobre fundo claro — é fraco em contraste; reserve-o para títulos grandes e bordas.
+2. Tipografia
+A estética mistura um quê heroico/fantasia (títulos) com legibilidade limpa (corpo). Sugestões com fontes gratuitas (Google Fonts) próximas do espírito de League of Legends:
+Para títulos, "Cinzel" ou "Marcellus" trazem o ar épico e serifado das interfaces de fantasia. Como alternativa de impacto mais "display", "Oswald" (condensada) funciona muito bem em heróis e CTAs. Para o corpo, "Inter" ou "Source Sans 3" garantem leitura confortável em parágrafos.
+NívelFonte sugeridaTamanho (desktop)PesoLine-heightH1 (hero)Cinzel / Oswald56–64px7001.1H2Cinzel40px7001.2H3Oswald28px6001.25H4 / subtítuloOswald20px5001.3Corpo (body)Inter16–18px4001.6Small / captionInter13–14px4001.5Botão (label)Oswald16px600 (uppercase, letter-spacing 0.04em)1
+Regra prática: no máximo 2 famílias (uma display + uma sans). Use o dourado nos H1/H2 e o off-white no corpo.
+3. Componentes
+Botões
+O CTA principal usa o vermelho da gola — a cor mais quente e chamativa da paleta, ideal para puxar o olho à conversão.
+
+Primário (CTA): fundo --teemo-red, texto branco, borda dourada fina (1px solid --teemo-gold), border-radius: 8px, padding 14px 28px. Hover: escurece para #9E2F23 + leve scale(1.02). Foco visível com outline dourado para acessibilidade.
+Secundário: fundo transparente, borda 2px solid --teemo-gold, texto dourado. Hover: preenche com --teemo-gold e texto escuro.
+Terciário / link: texto --teemo-blue, sublinhado no hover.
+
+Inputs de formulário
+
+Fundo --surface, borda 1px solid --border-subtle, border-radius: 6px, padding 12px 16px, texto --text-primary, placeholder --text-muted.
+Foco: borda muda para --teemo-gold + leve glow (box-shadow: 0 0 0 3px rgba(201,162,59,0.25)).
+Erro: borda --danger + mensagem em vermelho abaixo.
+Labels acima do campo, em Oswald 14px, peso 500.
+
+Cards
+
+Fundo --surface, borda 1px solid --border-subtle, border-radius: 12px, sombra média (ver abaixo).
+Faixa superior ou ícone em --teemo-gold para hierarquia.
+Hover (se clicável): eleva com sombra maior + borda dourada. Usados para exibir as habilidades (P/Q/W/E/R), cada uma com seu ícone verde-veneno.
+
+4. Estética: arredondamento, sombras e espaçamento
+Arredondamento (border-radius)
+Escala consistente — o tema é "robusto/aventureiro", então arredondamentos moderados (nada totalmente quadrado, nada de pílula exagerada exceto em badges).
+css--radius-sm: 6px;    /* inputs, badges */
+--radius-md: 8px;    /* botões */
+--radius-lg: 12px;   /* cards */
+--radius-xl: 20px;   /* containers grandes, hero */
+--radius-pill: 999px;/* tags de habilidade */
+Sombras
+Como o fundo é escuro, sombras pretas têm pouco efeito — combine sombra escura com um leve glow dourado nos elementos de destaque.
+css--shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+--shadow-md: 0 4px 12px rgba(0,0,0,0.5);
+--shadow-lg: 0 8px 28px rgba(0,0,0,0.6);
+--shadow-glow: 0 0 16px rgba(201,162,59,0.35); /* destaque CTA/foco */
+Espaçamento
+Escala base de 4px (múltiplos), garante ritmo consistente:
+css--space-1: 4px;
+--space-2: 8px;
+--space-3: 16px;
+--space-4: 24px;
+--space-5: 32px;
+--space-6: 48px;
+--space-8: 80px;  /* separação entre seções */
+Regra de usabilidade/conversão: dê respiro generoso ao redor do CTA principal (--space-6 acima e abaixo), mantenha-o "acima da dobra" no hero, e repita-o ao final da página. Botão de ação com no mínimo 44×44px de área tocável para mobile.

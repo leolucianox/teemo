@@ -1,0 +1,502 @@
+---
+const tabs = [
+  { id: 'teemo', label: 'Teemo' },
+  { id: 'mapas', label: 'Mapas' },
+  { id: 'skins', label: 'Skins' },
+];
+
+const images = {
+  teemo: [
+    { src: '/images/teemo/teemo-base.jpg', alt: 'Teemo Base — arte oficial', caption: 'Teemo Base' },
+    { src: '/images/teemo/teemo-lol.png', alt: 'Teemo — splash art de League of Legends', caption: 'Teemo — Splash Art' },
+  ],
+  mapas: [
+    { src: '/images/mapas/mapa.jpg', alt: 'Summoner\'s Rift — mapa principal', caption: 'Summoner\'s Rift' },
+    { src: '/images/mapas/mapa2.jpg', alt: 'Summoner\'s Rift — visão aérea', caption: 'Visão Aérea' },
+    { src: '/images/mapas/mapa3.webp', alt: 'Summoner\'s Rift — detalhe da floresta', caption: 'Floresta da Fenda' },
+  ],
+  skins: [
+    { src: '/images/skins/teemo-capeteemo.jpg', alt: 'Skin Cape Teemo', caption: 'Cape Teemo' },
+    { src: '/images/skins/teemo-skins.png', alt: 'Coleção de skins do Teemo', caption: 'Coleção de Skins' },
+    { src: '/images/skins/teemo-skins-2.png', alt: 'Mais skins do Teemo', caption: 'Skins — Edição 2' },
+  ],
+};
+---
+
+<section class="gallery section" id="galeria" aria-labelledby="gallery-title">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="gallery__header reveal">
+      <span class="section-tag">03 · GALERIA</span>
+      <h2 id="gallery-title">Galeria Visual</h2>
+      <p class="gallery__lead">
+        Arte oficial, cenários da Fenda do Invocador e a vasta coleção de skins do explorador.
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="gallery__tabs reveal" role="tablist" aria-label="Categorias da galeria">
+      {tabs.map((tab, i) => (
+        <button
+          role="tab"
+          class={`gallery__tab${i === 0 ? ' gallery__tab--active' : ''}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls={`panel-${tab.id}`}
+          id={`tab-${tab.id}`}
+          data-tab={tab.id}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+
+    <!-- Panels -->
+    {tabs.map((tab, i) => (
+      <div
+        role="tabpanel"
+        id={`panel-${tab.id}`}
+        aria-labelledby={`tab-${tab.id}`}
+        class={`gallery__panel${i === 0 ? ' gallery__panel--active' : ''}`}
+        data-panel={tab.id}
+      >
+        <!-- Image grid -->
+        <div class={`gallery__grid gallery__grid--${tab.id}`}>
+          {images[tab.id as keyof typeof images].map((img) => (
+            <button
+              class="gallery__item"
+              data-src={img.src}
+              data-alt={img.alt}
+              data-caption={img.caption}
+              aria-label={`Ampliar: ${img.caption}`}
+            >
+              <img
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                decoding="async"
+                class="gallery__img"
+              />
+              <div class="gallery__item-overlay" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  <line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+                </svg>
+              </div>
+              <span class="gallery__item-caption">{img.caption}</span>
+            </button>
+          ))}
+        </div>
+
+        <!-- Skins marquee (only for skins tab) -->
+        {tab.id === 'skins' && (
+          <div class="gallery__marquee-wrap" aria-hidden="true">
+            <div class="gallery__marquee" id="skins-marquee">
+              <div class="gallery__marquee-track">
+                {[...images.skins, ...images.skins, ...images.skins].map((img) => (
+                  <div class="gallery__marquee-item">
+                    <img src={img.src} alt="" loading="lazy" decoding="async" />
+                    <span>{img.caption}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    ))}
+
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de imagem" hidden>
+    <div class="lightbox__backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox__content">
+      <button class="lightbox__close" id="lightbox-close" aria-label="Fechar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <img src="" alt="" id="lightbox-img" class="lightbox__img" />
+      <p class="lightbox__caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery {
+    background: var(--bg-forest);
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--teemo-olive);
+    margin-bottom: var(--space-3);
+  }
+
+  .gallery__header {
+    max-width: 580px;
+    margin-bottom: var(--space-6);
+  }
+
+  .gallery__header h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  .gallery__lead {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── Tabs ───────────────────────────────────────────────── */
+  .gallery__tabs {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 0;
+  }
+
+  .gallery__tab {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: var(--space-3) var(--space-4);
+    margin-bottom: -1px;
+    cursor: pointer;
+    transition: color var(--transition-base), border-color var(--transition-base);
+    min-height: 44px;
+  }
+
+  .gallery__tab:hover {
+    color: var(--text-primary);
+  }
+
+  .gallery__tab--active {
+    color: var(--teemo-gold);
+    border-bottom-color: var(--teemo-gold);
+  }
+
+  /* ── Panels ─────────────────────────────────────────────── */
+  .gallery__panel {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .gallery__panel--active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Image grid ─────────────────────────────────────────── */
+  .gallery__grid {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+  }
+
+  .gallery__grid--teemo  { grid-template-columns: repeat(2, 1fr); }
+  .gallery__grid--mapas  { grid-template-columns: repeat(3, 1fr); }
+  .gallery__grid--skins  { grid-template-columns: repeat(3, 1fr); }
+
+  /* Gallery item */
+  .gallery__item {
+    position: relative;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    background: var(--surface);
+    padding: 0;
+    transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+    aspect-ratio: 16/9;
+  }
+
+  .gallery__item:hover {
+    transform: scale(1.02);
+    border-color: var(--teemo-gold);
+    box-shadow: var(--shadow-glow), var(--shadow-lg);
+  }
+
+  .gallery__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform var(--transition-slow);
+  }
+
+  .gallery__item:hover .gallery__img {
+    transform: scale(1.06);
+  }
+
+  /* Overlay */
+  .gallery__item-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 20, 16, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+  }
+
+  .gallery__item:hover .gallery__item-overlay {
+    opacity: 1;
+  }
+
+  .gallery__item-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--space-2) var(--space-3);
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-primary);
+    background: linear-gradient(to top, rgba(15,20,16,0.9), transparent);
+    text-align: left;
+  }
+
+  /* ── Skins marquee ──────────────────────────────────────── */
+  .gallery__marquee-wrap {
+    margin-top: var(--space-6);
+    overflow: hidden;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: var(--space-4);
+  }
+
+  .gallery__marquee {
+    overflow: hidden;
+  }
+
+  .gallery__marquee-track {
+    display: flex;
+    gap: var(--space-4);
+    width: max-content;
+    animation: marquee-scroll 30s linear infinite;
+  }
+
+  .gallery__marquee-item {
+    flex-shrink: 0;
+    width: 180px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface);
+  }
+
+  .gallery__marquee-item img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gallery__marquee-item span {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    padding: var(--space-2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-33.333%); }
+  }
+
+  /* ── Lightbox ───────────────────────────────────────────── */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+  }
+
+  .lightbox[hidden] {
+    display: none;
+  }
+
+  .lightbox__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 14, 10, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+  }
+
+  .lightbox__content {
+    position: relative;
+    z-index: 1;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    animation: lightbox-in 0.25s ease;
+  }
+
+  @keyframes lightbox-in {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .lightbox__close {
+    position: absolute;
+    top: -44px;
+    right: 0;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background var(--transition-base), color var(--transition-base);
+  }
+
+  .lightbox__close:hover {
+    background: var(--teemo-red);
+    border-color: var(--teemo-red);
+  }
+
+  .lightbox__img {
+    max-width: 90vw;
+    max-height: 80vh;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    object-fit: contain;
+  }
+
+  .lightbox__caption {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  /* ── Responsive ─────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .gallery__grid--teemo { grid-template-columns: 1fr; }
+    .gallery__grid--mapas { grid-template-columns: repeat(2, 1fr); }
+    .gallery__grid--skins { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 480px) {
+    .gallery__grid--mapas,
+    .gallery__grid--skins { grid-template-columns: 1fr; }
+
+    .gallery__tabs {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+</style>
+
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+  const panels = document.querySelectorAll<HTMLElement>('[role="tabpanel"]');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab!;
+
+      tabs.forEach(t => {
+        t.setAttribute('aria-selected', 'false');
+        t.classList.remove('gallery__tab--active');
+      });
+
+      panels.forEach(p => p.classList.remove('gallery__panel--active'));
+
+      tab.setAttribute('aria-selected', 'true');
+      tab.classList.add('gallery__tab--active');
+
+      const panel = document.querySelector<HTMLElement>(`[data-panel="${target}"]`);
+      if (panel) panel.classList.add('gallery__panel--active');
+    });
+  });
+
+  // Lightbox
+  const lightbox = document.getElementById('lightbox')!;
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement;
+  const lightboxCaption = document.getElementById('lightbox-caption')!;
+  const lightboxClose = document.getElementById('lightbox-close')!;
+  const lightboxBackdrop = document.getElementById('lightbox-backdrop')!;
+
+  const openLightbox = (src: string, alt: string, caption: string) => {
+    lightboxImg.src = src;
+    lightboxImg.alt = alt;
+    lightboxCaption.textContent = caption;
+    lightbox.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+    lightboxClose.focus();
+  };
+
+  const closeLightbox = () => {
+    lightbox.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('.gallery__item').forEach(item => {
+    item.addEventListener('click', () => {
+      const src = item.dataset.src!;
+      const alt = item.dataset.alt!;
+      const caption = item.dataset.caption!;
+      openLightbox(src, alt, caption);
+    });
+  });
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightboxBackdrop.addEventListener('click', closeLightbox);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !lightbox.hasAttribute('hidden')) {
+      closeLightbox();
+    }
+  });
+
+  // Pause marquee on hover
+  const marquee = document.getElementById('skins-marquee');
+  if (marquee) {
+    const track = marquee.querySelector<HTMLElement>('.gallery__marquee-track');
+    if (track) {
+      marquee.addEventListener('mouseenter', () => { track.style.animationPlayState = 'paused'; });
+      marquee.addEventListener('mouseleave', () => { track.style.animationPlayState = 'running'; });
+    }
+  }
+</script>

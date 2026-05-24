@@ -1,0 +1,254 @@
+---
+const skins = [
+  { id: 0,  name: 'Teemo' },
+  { id: 1,  name: 'Teemo Duende Feliz' },
+  { id: 2,  name: 'Teemo Batedor' },
+  { id: 3,  name: 'Teemo Texugo' },
+  { id: 4,  name: 'Teemo Astronauta' },
+  { id: 5,  name: 'Teemo Pelo Branquinho' },
+  { id: 6,  name: 'Super Teemo' },
+  { id: 7,  name: 'Teemo Panda' },
+  { id: 8,  name: 'Teemo Esquadrão Ômega' },
+  { id: 14, name: 'Capeteemo' },
+  { id: 18, name: 'Abelheemo' },
+  { id: 25, name: 'Teemo Florescer Espiritual' },
+  { id: 27, name: 'Florescer Espiritual de Prestígio' },
+  { id: 37, name: 'Teemo Fogos de Artifício' },
+  { id: 47, name: 'Teemo Embalos no Espaço' },
+];
+
+const splash = 'https://ddragon.leagueoflegends.com/cdn/img/champion/splash';
+---
+
+<section class="skins" id="skins" aria-labelledby="skins-title">
+
+  <div class="container">
+    <div class="skins__header reveal">
+      <h2 id="skins-title">Skins</h2>
+      <p class="skins__lead">Conheça as {skins.length} skins únicas do Explorador Veloz — de edições clássicas às mais raras de prestígio.</p>
+    </div>
+  </div>
+
+  <!-- Stories-style embla carousel -->
+  <div class="skins-embla" id="skins-embla" role="region" aria-label="Galeria de skins do Teemo">
+    <div class="skins-embla__container">
+      {skins.map((skin, i) => (
+        <div
+          class="skins-embla__slide"
+          role="group"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} de ${skins.length}: ${skin.name}`}
+        >
+          <div class="story-card" tabindex="0">
+            <!-- full-bleed image -->
+            <img
+              src={`${splash}/Teemo_${skin.id}.jpg`}
+              alt={`Skin: ${skin.name}`}
+              class="story-card__img"
+              loading={i < 5 ? 'eager' : 'lazy'}
+              decoding="async"
+              width="1215"
+              height="717"
+            />
+            <!-- top fade -->
+            <div class="story-card__overlay story-card__overlay--top" aria-hidden="true"></div>
+            <!-- bottom fade -->
+            <div class="story-card__overlay story-card__overlay--bottom" aria-hidden="true"></div>
+            <!-- skin name -->
+            <div class="story-card__footer" aria-hidden="true">
+              <span class="story-card__name">{skin.name}</span>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+</section>
+
+<style>
+  /* ── Section ────────────────────────────────────────────── */
+  .skins {
+    background: var(--bg-forest);
+    border-top: 1px solid var(--border-subtle);
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+    overflow: hidden;
+  }
+
+  .skins__header {
+    max-width: 580px;
+    margin-bottom: var(--space-7);
+  }
+
+  .skins__header h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  .skins__lead {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── Embla viewport ─────────────────────────────────────── */
+  .skins-embla {
+    overflow: hidden;
+    /* align first card with container left edge */
+    padding-left: max(24px, calc(50vw - 592px));
+    padding-right: max(24px, calc(50vw - 592px));
+    cursor: grab;
+  }
+
+  .skins-embla:active {
+    cursor: grabbing;
+  }
+
+  .skins-embla__container {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  /* ── Each slide ─────────────────────────────────────────── */
+  .skins-embla__slide {
+    flex: 0 0 auto;
+    min-width: 0;
+    width: 210px;
+  }
+
+  /* ── Story card ─────────────────────────────────────────── */
+  .story-card {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--surface);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+    outline: none;
+  }
+
+  .story-card:hover,
+  .story-card:focus-visible {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-glow), var(--shadow-lg);
+  }
+
+  .story-card:focus-visible {
+    outline: 2px solid var(--teemo-gold);
+    outline-offset: 2px;
+  }
+
+  /* full-bleed image */
+  .story-card__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% top;
+    display: block;
+    transition: opacity var(--transition-base);
+  }
+
+  .story-card:hover .story-card__img {
+    opacity: 0.88;
+  }
+
+  /* gradient overlays */
+  .story-card__overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .story-card__overlay--top {
+    top: 0;
+    height: 48px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.25), transparent);
+  }
+
+  .story-card__overlay--bottom {
+    bottom: 0;
+    height: 90px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.3) 60%, transparent);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+
+  /* skin name */
+  .story-card__footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--space-3);
+    z-index: 2;
+  }
+
+  .story-card__name {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+    line-height: 1.35;
+  }
+
+  /* ── Responsive ─────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .skins {
+      padding-top: var(--space-6);
+      padding-bottom: var(--space-6);
+    }
+
+    .skins__header {
+      margin-bottom: var(--space-5);
+    }
+
+    .skins__lead {
+      font-size: 15px;
+    }
+
+    .skins-embla {
+      padding-left: var(--space-3);
+      padding-right: var(--space-3);
+    }
+
+    .skins-embla__slide {
+      width: 160px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .skins {
+      padding-top: var(--space-5);
+      padding-bottom: var(--space-5);
+    }
+
+    .skins-embla__slide {
+      width: 130px;
+    }
+  }
+</style>
+
+<script>
+  import EmblaCarousel from 'embla-carousel';
+
+  const emblaNode = document.getElementById('skins-embla') as HTMLElement | null;
+
+  if (emblaNode) {
+    EmblaCarousel(emblaNode, {
+      align: 'start',
+      loop: false,
+      dragFree: true,
+    });
+  }
+</script>

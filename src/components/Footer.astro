@@ -1,0 +1,323 @@
+---
+const links = [
+  { label: 'Visão Geral', href: '#visao-geral' },
+  { label: 'Habilidades', href: '#habilidades' },
+  { label: 'Skins', href: '#skins' },
+  { label: 'Sobre', href: '#sobre' },
+];
+---
+
+<footer class="footer" id="footer-cta" role="contentinfo">
+
+  <!-- CTA Section -->
+  <div class="footer__cta-wrap">
+    <div class="footer__cta-bg" aria-hidden="true">
+      <div class="footer__cta-glow"></div>
+    </div>
+    <div class="container footer__cta-inner">
+      <div class="footer__cta-content reveal">
+        <!-- Mushroom icon -->
+        <div class="footer__mushroom" aria-hidden="true">🍄</div>
+
+        <!-- Headline -->
+        <h2 class="footer__headline">Pronto Para Jogar?</h2>
+
+        <!-- Sub -->
+        <p class="footer__sub">
+          Junte-se a milhões de jogadores na Fenda do Invocador. Teemo está esperando por você — e seus cogumelos também.
+        </p>
+
+        <!-- CTA button -->
+        <div class="footer__cta-buttons">
+          <a href="https://www.leagueoflegends.com" class="btn btn-primary footer__btn" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            Jogar Agora
+          </a>
+          <a href="#hero" class="btn btn-secondary">
+            Voltar ao Topo
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+
+      <!-- Logo -->
+      <a href="#hero" class="footer__logo" aria-label="Teemo — voltar ao topo">
+        <span aria-hidden="true">🍄</span>
+        <span>Teemo</span>
+      </a>
+
+      <!-- Nav links + LL -->
+      <nav aria-label="Links do rodapé">
+        <ul role="list" class="footer__links">
+          {links.map(({ label, href }) => (
+            <li><a href={href} class="footer__link">{label}</a></li>
+          ))}
+          <li>
+            <a href="https://github.com/leolucianox" class="footer__ll" target="_blank" rel="noopener noreferrer" title="Desenvolvido por Leonardo Luciano">LL</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Copyright -->
+      <p class="footer__copyright">
+        © 2026 Teemo Fan Page. Não afiliado à Riot Games.
+        <br />
+        <span class="footer__disclaimer">League of Legends e Teemo são marcas registradas da Riot Games, Inc.</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--bg-forest-deep);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  /* ── CTA section ────────────────────────────────────────── */
+  .footer__cta-wrap {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-8) 0;
+    text-align: center;
+  }
+
+  .footer__cta-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .footer__cta-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(
+      ellipse,
+      rgba(127, 181, 57, 0.06) 0%,
+      rgba(201, 162, 59, 0.04) 40%,
+      transparent 70%
+    );
+    border-radius: 50%;
+  }
+
+  .footer__cta-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer__cta-content {
+    max-width: 560px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-7) var(--space-6);
+    border-radius: var(--radius-xl);
+    background: rgba(15, 20, 16, 0.52);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid rgba(201, 162, 59, 0.18);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .footer__mushroom {
+    font-size: 56px;
+    line-height: 1;
+    filter: drop-shadow(0 0 20px rgba(127, 181, 57, 0.4));
+    animation: float-shroom 3s ease-in-out infinite;
+  }
+
+  @keyframes float-shroom {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+  }
+
+  .footer__headline {
+    font-size: clamp(36px, 6vw, 52px);
+    color: var(--teemo-gold);
+    text-shadow: 0 0 40px rgba(201, 162, 59, 0.2);
+    margin: 0;
+  }
+
+  .footer__sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 440px;
+    text-align: center;
+  }
+
+  .footer__cta-buttons {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: var(--space-2);
+  }
+
+  .footer__btn {
+    font-size: 15px;
+    padding: 14px 36px;
+  }
+
+  /* ── Bottom bar ─────────────────────────────────────────── */
+  .footer__bottom {
+    padding: var(--space-6) 0;
+    background: var(--bg-forest-deep);
+  }
+
+  .footer__bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+
+  /* Logo */
+  .footer__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--teemo-gold);
+    letter-spacing: 0.1em;
+    transition: color var(--transition-base);
+  }
+
+  .footer__logo:hover {
+    color: var(--teemo-gold-light);
+    text-decoration: none;
+  }
+
+  /* Links */
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    list-style: none;
+  }
+
+  .footer__link {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-base), background var(--transition-base);
+  }
+
+  .footer__link:hover {
+    color: var(--text-primary);
+    background: var(--surface);
+    text-decoration: none;
+  }
+
+  /* Copyright */
+  .footer__copyright {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    text-align: right;
+  }
+
+  .footer__disclaimer {
+    font-size: 11px;
+    opacity: 0.6;
+  }
+
+  /* LL circle badge */
+  .footer__ll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(201, 162, 59, 0.3);
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    text-decoration: none;
+    opacity: 0.5;
+    transition: opacity var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+  }
+
+  .footer__ll:hover {
+    opacity: 1;
+    color: var(--teemo-gold);
+    border-color: var(--teemo-gold);
+    text-decoration: none;
+  }
+
+  /* ── Responsive ─────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .footer__cta-wrap {
+      padding: var(--space-6) 0;
+    }
+
+    .footer__cta-content {
+      padding: var(--space-5) var(--space-4);
+      gap: var(--space-3);
+    }
+
+    .footer__mushroom {
+      font-size: 42px;
+    }
+
+    .footer__headline {
+      font-size: clamp(28px, 8vw, 40px);
+    }
+
+    .footer__sub {
+      font-size: 15px;
+    }
+
+    .footer__bottom-inner {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer__copyright {
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .footer__cta-wrap {
+      padding: var(--space-5) 0;
+    }
+
+    .footer__cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .footer__cta-buttons .btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

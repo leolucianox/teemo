@@ -1,0 +1,485 @@
+---
+const CDN = 'https://d28xe8vt774jo5.cloudfront.net/champion-abilities/0017';
+
+const abilities = [
+  {
+    key: 'P',
+    label: 'Passiva',
+    name: 'Camuflagem',
+    description: 'Ficando completamente imóvel por um curto período, Teemo entra em Camuflagem por tempo indefinido. O primeiro ataque após sair da invisibilidade causa dano bônus e Teemo recebe bônus de velocidade de ataque.',
+    tags: ['Furtividade', 'Passiva'],
+    video: `${CDN}/ability_0017_P1.webm`,
+    accent: '#7FB539',
+  },
+  {
+    key: 'Q',
+    label: 'Habilidade Q',
+    name: 'Dardo Cegante',
+    description: 'Teemo lança um dardo envenenado que cega o alvo por 1,5s, impedindo ataques básicos. Causa 80/125/170/215/260 (+80% PA) de dano mágico.',
+    tags: ['Dano Mágico', 'Cegueira'],
+    video: `${CDN}/ability_0017_Q1.webm`,
+    accent: '#2E6FD6',
+  },
+  {
+    key: 'W',
+    label: 'Habilidade W',
+    name: 'Mover-se Rápido',
+    description: 'Passiva: Teemo corre mais rápido quando não é atacado. Ativa: Ele aumenta sua velocidade de movimento em 20/25/30/35/40% por 3 segundos, quebrando a camuflagem.',
+    tags: ['Mobilidade', 'Velocidade'],
+    video: `${CDN}/ability_0017_W1.webm`,
+    accent: '#C9A23B',
+  },
+  {
+    key: 'E',
+    label: 'Habilidade E',
+    name: 'Toxibolinha',
+    description: 'Teemo envenena os ataques básicos, causando dano mágico adicional ao longo do tempo. Cada ataque aplica veneno que inflige 9/18/27/36/45 (+30% PA) por segundo.',
+    tags: ['Veneno', 'Dano por Tempo'],
+    video: `${CDN}/ability_0017_E1.webm`,
+    accent: '#7FB539',
+  },
+  {
+    key: 'R',
+    label: 'Ultimate',
+    name: 'Cogumelo Nefasto',
+    description: 'Teemo lança um cogumelo explosivo invisível no chão que age como armadilha. Inimigos que pisam nele ficam lentos e recebem dano mágico e veneno ao longo do tempo.',
+    tags: ['Armadilha', 'Ultimate', 'Área'],
+    video: `${CDN}/ability_0017_R1.webm`,
+    accent: '#C0392B',
+  },
+];
+---
+
+<section class="abilities section" id="habilidades" aria-labelledby="abilities-title">
+  <div class="container">
+    <!-- Header -->
+    <div class="abilities__header reveal">
+      <h2 id="abilities-title">Arsenal Tóxico</h2>
+      <p class="abilities__lead">
+        Passe o mouse ou clique em uma habilidade para ver o vídeo em ação.
+      </p>
+    </div>
+
+    <!-- Cards track -->
+    <div class="ab-track reveal" id="ab-track" role="list">
+      {abilities.map((ab, i) => (
+        <article
+          class={`ab-card${i === 0 ? ' is-active' : ''}`}
+          data-index={i}
+          role="listitem"
+          tabindex="0"
+          aria-label={`Habilidade ${ab.key}: ${ab.name}`}
+          style={`--accent: ${ab.accent}`}
+        >
+          <!-- Key badge: always visible top-left -->
+          <span class="ab-card__key-badge">{ab.key}</span>
+
+          <!-- Video: fills entire card -->
+          <div class="ab-card__video-wrap">
+            <video
+              class="ab-card__video"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label={`Vídeo da habilidade ${ab.name}`}
+            >
+              <source src={ab.video} type="video/webm" />
+            </video>
+            <div class="ab-card__video-overlay" aria-hidden="true"></div>
+          </div>
+
+          <!-- Info: overlays bottom of card, visible when active -->
+          <div class="ab-card__info" aria-hidden={i !== 0 ? 'true' : 'false'}>
+            <div class="ab-card__info-top">
+              <span class="ab-card__label">{ab.label}</span>
+              <h3 class="ab-card__name">{ab.name}</h3>
+            </div>
+            <p class="ab-card__desc">{ab.description}</p>
+            <div class="ab-card__tags" role="list">
+              {ab.tags.map(tag => (
+                <span class="ab-card__tag" role="listitem">{tag}</span>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Mobile pill selector -->
+    <div class="ab-pills" role="tablist" aria-label="Selecionar habilidade">
+      {abilities.map((ab, i) => (
+        <button
+          class={`ab-pill${i === 0 ? ' is-active' : ''}`}
+          data-target={i}
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-label={`${ab.key}: ${ab.name}`}
+        >
+          {ab.key}
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ── Section shell ──────────────────────────────────────── */
+  .abilities {
+    background: var(--bg-forest-deep);
+    position: relative;
+  }
+
+  .section-tag {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--teemo-olive);
+    margin-bottom: var(--space-3);
+  }
+
+  .abilities__header {
+    max-width: 580px;
+    margin-bottom: var(--space-6);
+  }
+
+  .abilities__header h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  .abilities__lead {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  /* ── Track ──────────────────────────────────────────────── */
+  .ab-track {
+    display: flex;
+    gap: 6px;
+    height: 420px;
+  }
+
+  /* ── Card base ──────────────────────────────────────────── */
+  .ab-card {
+    position: relative;
+    flex: 0 0 56px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 3px solid rgba(201, 162, 59, 0.1);
+    background: #000;
+    cursor: pointer;
+    outline: none;
+
+    filter: grayscale(1) brightness(0.45);
+
+    transition:
+      flex 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+      filter 0.45s ease,
+      border-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  .ab-card:focus-visible {
+    outline: 2px solid var(--teemo-gold);
+    outline-offset: 2px;
+  }
+
+  /* ── Active card ────────────────────────────────────────── */
+  .ab-card.is-active {
+    flex: 1;
+    filter: none;
+    border: 3px solid var(--accent, var(--teemo-gold));
+    box-shadow: 0 0 24px color-mix(in srgb, var(--accent, var(--teemo-gold)) 30%, transparent),
+                var(--shadow-lg);
+  }
+
+  /* ── Key badge: floats top-left ─────────────────────────── */
+  .ab-card__key-badge {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: 4;
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    background: rgba(15, 20, 16, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-sm);
+    padding: 3px 8px;
+    transition: color 0.35s, border-color 0.35s, background 0.35s;
+    pointer-events: none;
+  }
+
+  .ab-card.is-active .ab-card__key-badge {
+    color: var(--accent, var(--teemo-gold));
+    border-color: color-mix(in srgb, var(--accent, var(--teemo-gold)) 60%, transparent);
+    background: color-mix(in srgb, var(--accent, var(--teemo-gold)) 14%, rgba(15, 20, 16, 0.75));
+  }
+
+  /* ── Video: full card ───────────────────────────────────── */
+  .ab-card__video-wrap {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .ab-card__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* gradient darkens the bottom so info text is readable */
+  .ab-card__video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(15, 20, 16, 0.1) 0%,
+      transparent 35%,
+      rgba(15, 20, 16, 0.75) 75%,
+      rgba(15, 20, 16, 0.96) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* ── Info panel: bottom overlay ─────────────────────────── */
+  .ab-card__info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 3;
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity 0.32s ease 0.12s, transform 0.32s ease 0.12s;
+  }
+
+  .ab-card.is-active .ab-card__info {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .ab-card__info-top {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .ab-card__label {
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent, var(--teemo-gold));
+  }
+
+  .ab-card__name {
+    font-family: var(--font-heading);
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ab-card__desc {
+    font-size: clamp(11px, 1.4vw, 13px);
+    color: var(--text-muted);
+    line-height: 1.55;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+  }
+
+  .ab-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  .ab-card__tag {
+    font-family: var(--font-heading);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: rgba(15, 20, 16, 0.6);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--text-muted);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* ── Mobile pills ───────────────────────────────────────── */
+  .ab-pills {
+    display: none;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+  }
+
+  .ab-pill {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+  }
+
+  .ab-pill.is-active {
+    color: var(--teemo-gold);
+    border-color: var(--teemo-gold);
+    background: rgba(201, 162, 59, 0.1);
+  }
+
+  /* ── Responsive ─────────────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .ab-track {
+      height: 360px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .abilities__header {
+      margin-bottom: var(--space-4);
+    }
+
+    .ab-track {
+      height: 320px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ab-track {
+      height: 360px;
+    }
+
+    .ab-card {
+      flex: 0 0 0 !important;
+      border: none;
+      overflow: hidden;
+    }
+
+    .ab-card.is-active {
+      flex: 1 !important;
+      border: 3px solid var(--border-subtle);
+    }
+
+    .ab-pills {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .ab-track {
+      height: 320px;
+    }
+
+    .ab-pill {
+      width: 36px;
+      height: 36px;
+      font-size: 12px;
+    }
+  }
+</style>
+
+<script>
+  const track = document.getElementById('ab-track');
+  if (!track) throw new Error('ab-track not found');
+
+  const cards = Array.from(track.querySelectorAll<HTMLElement>('.ab-card'));
+  const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.ab-pill'));
+
+  function getVideo(card: HTMLElement): HTMLVideoElement | null {
+    return card.querySelector('video');
+  }
+
+  function activate(index: number) {
+    cards.forEach((card, i) => {
+      const isActive = i === index;
+      card.classList.toggle('is-active', isActive);
+      card.querySelector('.ab-card__info')?.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+
+      const video = getVideo(card);
+      if (video) {
+        if (isActive) {
+          if (video.readyState < 2) {
+            video.load();
+            video.addEventListener('canplay', () => video.play(), { once: true });
+          } else {
+            video.play().catch(() => {});
+          }
+        } else {
+          video.pause();
+          video.currentTime = 0;
+        }
+      }
+    });
+
+    pills.forEach((pill, i) => {
+      const isActive = i === index;
+      pill.classList.toggle('is-active', isActive);
+      pill.setAttribute('aria-selected', String(isActive));
+    });
+  }
+
+  activate(0);
+
+  cards.forEach((card, i) => {
+    card.addEventListener('mouseenter', () => {
+      if (window.matchMedia('(hover: hover)').matches) activate(i);
+    });
+    card.addEventListener('click', () => activate(i));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activate(i);
+      }
+    });
+  });
+
+  pills.forEach((pill, i) => {
+    pill.addEventListener('click', () => activate(i));
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    cards.forEach(card => {
+      const video = getVideo(card);
+      if (video) {
+        video.pause();
+        video.autoplay = false;
+      }
+    });
+  }
+</script>

@@ -1,0 +1,360 @@
+---
+const tiles = 'https://ddragon.leagueoflegends.com/cdn/img/champion/tiles';
+
+const strongAgainst = [
+  { name: 'Malphite',    img: `${tiles}/Malphite_0.jpg`    },
+  { name: 'Sion',        img: `${tiles}/Sion_0.jpg`        },
+  { name: 'Tryndamere',  img: `${tiles}/Tryndamere_0.jpg`  },
+];
+
+const weakAgainst = [
+  { name: 'Pantheon',    img: `${tiles}/Pantheon_0.jpg`    },
+  { name: 'Quinn',       img: `${tiles}/Quinn_0.jpg`       },
+  { name: 'Jayce',       img: `${tiles}/Jayce_0.jpg`       },
+];
+---
+
+<section class="overview section" id="visao-geral" aria-labelledby="overview-title">
+  <div class="container">
+
+    <!-- Section header -->
+    <div class="overview__header reveal">
+      <h2 id="overview-title">O Escoteiro da Fenda</h2>
+      <p class="overview__lead">
+        Teemo é um Yordle de Bandópolis cujo sorriso inocente esconde uma das mentes mais perigosas da Fenda do Invocador. Campeão de dano mágico à distância, ele combina mobilidade, invisibilidade e veneno para eliminar inimigos antes que eles o percebam.
+      </p>
+    </div>
+
+    <!-- Matchups: Forte Contra / Fraco Contra -->
+    <div class="overview__matchups reveal">
+
+      <!-- Forte Contra -->
+      <div class="overview__matchup-col overview__matchup-col--strong">
+        <div class="overview__matchup-header">
+          <span class="overview__matchup-dot overview__matchup-dot--strong" aria-hidden="true"></span>
+          <h3 class="overview__matchup-title">Forte Contra</h3>
+        </div>
+        <div class="overview__matchup-list">
+          {strongAgainst.map(champ => (
+            <div class="overview__champ-row">
+              <div class="overview__champ-img-wrap">
+                <img
+                  src={champ.img}
+                  alt={champ.name}
+                  class="overview__champ-img"
+                  width="60"
+                  height="60"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span class="overview__champ-name">{champ.name}</span>
+              <span class="overview__champ-badge overview__champ-badge--strong" aria-hidden="true">▲</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Fraco Contra -->
+      <div class="overview__matchup-col overview__matchup-col--weak">
+        <div class="overview__matchup-header">
+          <span class="overview__matchup-dot overview__matchup-dot--weak" aria-hidden="true"></span>
+          <h3 class="overview__matchup-title">Fraco Contra</h3>
+        </div>
+        <div class="overview__matchup-list">
+          {weakAgainst.map(champ => (
+            <div class="overview__champ-row">
+              <div class="overview__champ-img-wrap">
+                <img
+                  src={champ.img}
+                  alt={champ.name}
+                  class="overview__champ-img"
+                  width="60"
+                  height="60"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span class="overview__champ-name">{champ.name}</span>
+              <span class="overview__champ-badge overview__champ-badge--weak" aria-hidden="true">▼</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Builds & Stats external links -->
+    <div class="overview__builds reveal">
+      <span class="overview__builds-label">Builds &amp; Stats:</span>
+      <a href="https://www.op.gg/champions/teemo" target="_blank" rel="noopener noreferrer" class="overview__ext-link">OP.GG</a>
+      <a href="https://u.gg/lol/champions/teemo/build" target="_blank" rel="noopener noreferrer" class="overview__ext-link">U.GG</a>
+      <a href="https://www.probuilds.net/champions/details/Teemo" target="_blank" rel="noopener noreferrer" class="overview__ext-link">ProBuilds</a>
+    </div>
+
+    <!-- Lore excerpt -->
+    <div class="overview__lore reveal">
+      <div class="overview__lore-bar" aria-hidden="true"></div>
+      <blockquote class="overview__lore-quote">
+        <p>
+          "Os Yordles de Bandópolis têm uma visão ingênua do mundo, mas Teemo abraçou uma filosofia de escoteiro solitário que o isolou até mesmo dos seus. Ele patrulha territórios perigosos com alegria inexplicável, plantando cogumelos venenosos como armadilhas mortais — e sorrindo o tempo todo."
+        </p>
+        <footer>
+          <cite>— Lore de League of Legends</cite>
+        </footer>
+      </blockquote>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .overview {
+    background: var(--bg-forest);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  /* ── Header ─────────────────────────────────────────────── */
+  .overview__header {
+    max-width: 640px;
+    margin-bottom: var(--space-7);
+  }
+
+  .overview__header h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  .overview__lead {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ── Matchups grid ──────────────────────────────────────── */
+  .overview__matchups {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+    margin-bottom: var(--space-8);
+  }
+
+  .overview__matchup-col {
+    background: rgba(42, 51, 34, 0.42);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border: 1px solid rgba(201, 162, 59, 0.14);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .overview__matchup-col--strong {
+    border-top: 3px solid var(--magic-poison);
+  }
+
+  .overview__matchup-col--weak {
+    border-top: 3px solid var(--teemo-red);
+  }
+
+  /* Column header */
+  .overview__matchup-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-4) var(--space-3);
+    border-bottom: 1px solid rgba(201, 162, 59, 0.08);
+  }
+
+  .overview__matchup-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .overview__matchup-dot--strong { background: var(--magic-poison); box-shadow: 0 0 8px rgba(127,181,57,0.6); }
+  .overview__matchup-dot--weak   { background: var(--teemo-red);    box-shadow: 0 0 8px rgba(192,57,43,0.6); }
+
+  .overview__matchup-title {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Champion rows */
+  .overview__matchup-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .overview__champ-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid rgba(201, 162, 59, 0.06);
+    transition: background var(--transition-base);
+  }
+
+  .overview__champ-row:last-child {
+    border-bottom: none;
+  }
+
+  .overview__champ-row:hover {
+    background: rgba(201, 162, 59, 0.04);
+  }
+
+  .overview__champ-img-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid rgba(201, 162, 59, 0.15);
+  }
+
+  .overview__champ-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .overview__champ-name {
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    flex: 1;
+  }
+
+  .overview__champ-badge {
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .overview__champ-badge--strong { color: var(--magic-poison); }
+  .overview__champ-badge--weak   { color: var(--teemo-red); }
+
+  /* ── Builds & Stats row ────────────────────────────────── */
+  .overview__builds {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-5);
+  }
+
+  .overview__builds-label {
+    font-family: var(--font-heading);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+  }
+
+  .overview__ext-link {
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--teemo-blue);
+    text-decoration: none;
+    padding: 5px 12px;
+    border: 1px solid rgba(46, 111, 214, 0.3);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+
+  .overview__ext-link:hover {
+    background: rgba(46, 111, 214, 0.1);
+    border-color: var(--teemo-blue);
+    color: #7db4f7;
+    text-decoration: none;
+  }
+
+  /* ── Lore quote ─────────────────────────────────────────── */
+  .overview__lore {
+    display: flex;
+    gap: var(--space-5);
+    align-items: flex-start;
+    padding: var(--space-5);
+    background: rgba(15, 20, 16, 0.52);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(201, 162, 59, 0.14);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .overview__lore-bar {
+    width: 3px;
+    min-height: 80px;
+    background: linear-gradient(to bottom, var(--teemo-gold), var(--magic-poison));
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+  }
+
+  .overview__lore-quote p {
+    font-size: 16px;
+    font-style: italic;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: var(--space-3);
+  }
+
+  .overview__lore-quote cite {
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 500;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--teemo-olive);
+  }
+
+  @media (max-width: 768px) {
+    .overview__header {
+      margin-bottom: var(--space-5);
+    }
+
+    .overview__lead {
+      font-size: 15px;
+    }
+
+    .overview__matchups {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    .overview__lore {
+      flex-direction: column;
+    }
+
+    .overview__lore-bar {
+      width: 60px;
+      height: 3px;
+      min-height: unset;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .overview__builds {
+      gap: var(--space-2);
+    }
+
+    .overview__ext-link {
+      font-size: 11px;
+      padding: 4px 10px;
+    }
+  }
+</style>

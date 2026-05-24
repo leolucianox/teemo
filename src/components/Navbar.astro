@@ -1,0 +1,283 @@
+---
+const navLinks = [
+  { href: '#visao-geral', label: 'Visão Geral' },
+  { href: '#habilidades', label: 'Habilidades' },
+  { href: '#skins', label: 'Skins' },
+  { href: '#sobre', label: 'Sobre' },
+];
+---
+
+<header class="navbar" id="navbar" role="banner">
+  <div class="navbar__inner container">
+    <!-- Logo -->
+    <a href="#hero" class="navbar__logo" aria-label="Teemo — início">
+      <span class="navbar__logo-icon" aria-hidden="true">🍄</span>
+      <span class="navbar__logo-text">Teemo</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="navbar__nav" aria-label="Navegação principal">
+      <ul role="list">
+        {navLinks.map(({ href, label }) => (
+          <li>
+            <a href={href} class="navbar__link">{label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- CTA -->
+    <a href="#footer-cta" class="btn btn-primary navbar__cta">
+      Jogar Agora
+    </a>
+
+    <!-- Mobile hamburger -->
+    <button class="navbar__hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="navbar__mobile" id="mobile-menu" aria-hidden="true">
+    <nav aria-label="Navegação mobile">
+      <ul role="list">
+        {navLinks.map(({ href, label }) => (
+          <li>
+            <a href={href} class="navbar__mobile-link">{label}</a>
+          </li>
+        ))}
+        <li>
+          <a href="#footer-cta" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            Jogar Agora
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    transition: background var(--transition-slow), backdrop-filter var(--transition-slow), box-shadow var(--transition-slow);
+    background: transparent;
+  }
+
+  .navbar.scrolled {
+    background: rgba(15, 20, 16, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--border-subtle), var(--shadow-md);
+  }
+
+  .navbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    height: 72px;
+  }
+
+  /* Logo */
+  .navbar__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .navbar__logo-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .navbar__logo-text {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teemo-gold);
+    letter-spacing: 0.1em;
+    transition: color var(--transition-base);
+  }
+
+  .navbar__logo:hover .navbar__logo-text {
+    color: var(--teemo-gold-light);
+  }
+
+  /* Nav links */
+  .navbar__nav ul {
+    display: flex;
+    gap: var(--space-2);
+    list-style: none;
+  }
+
+  .navbar__link {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-base), background var(--transition-base);
+    position: relative;
+  }
+
+  .navbar__link::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: var(--space-3);
+    right: var(--space-3);
+    height: 1px;
+    background: var(--teemo-gold);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--transition-base);
+  }
+
+  .navbar__link:hover {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .navbar__link:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* CTA */
+  .navbar__cta {
+    padding: 10px 20px;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* Hamburger */
+  .navbar__hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-2);
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+  }
+
+  .navbar__hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: transform var(--transition-base), opacity var(--transition-base);
+  }
+
+  .navbar__hamburger[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .navbar__hamburger[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+  .navbar__hamburger[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Mobile menu */
+  .navbar__mobile {
+    display: none;
+    background: rgba(15, 20, 16, 0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .navbar__mobile[aria-hidden="false"] {
+    display: block;
+  }
+
+  .navbar__mobile ul {
+    list-style: none;
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .navbar__mobile-link {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-base), background var(--transition-base);
+  }
+
+  .navbar__mobile-link:hover {
+    color: var(--teemo-gold);
+    background: rgba(201, 162, 59, 0.08);
+    text-decoration: none;
+  }
+
+  @media (max-width: 768px) {
+    .navbar__nav,
+    .navbar__cta {
+      display: none;
+    }
+
+    .navbar__hamburger {
+      display: flex;
+    }
+  }
+</style>
+
+<script>
+  const navbar = document.getElementById('navbar')!;
+  const hamburger = document.getElementById('hamburger')!;
+  const mobileMenu = document.getElementById('mobile-menu')!;
+
+  // Scroll → add .scrolled class
+  const handleScroll = () => {
+    if (window.scrollY > 40) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  };
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  handleScroll();
+
+  // Hamburger toggle
+  hamburger.addEventListener('click', () => {
+    const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
+    hamburger.setAttribute('aria-expanded', String(!isOpen));
+    mobileMenu.setAttribute('aria-hidden', String(isOpen));
+  });
+
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.setAttribute('aria-expanded', 'false');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+    });
+  });
+</script>

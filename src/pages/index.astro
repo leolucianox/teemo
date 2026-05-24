@@ -1,0 +1,149 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Overview from '../components/Overview.astro';
+import Abilities from '../components/Abilities.astro';
+import Skins from '../components/Skins.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  title="Teemo — O Explorador Veloz | League of Legends"
+  description="Conheça Teemo, o Explorador Veloz de Bandópolis. Habilidades, galeria de skins, lore e muito mais."
+>
+  <Navbar />
+  <main id="main-content">
+    <Hero />
+    <Overview />
+    <Abilities />
+    <Skins />
+  </main>
+  <Footer />
+</Layout>
+
+<!-- GSAP + ScrollTrigger animations -->
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Respect prefers-reduced-motion
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReduced) {
+
+    // ── Hero content stagger ──────────────────────────────────────────────
+    const heroRevealEls = document.querySelectorAll('#hero .reveal');
+    if (heroRevealEls.length) {
+      gsap.fromTo(
+        heroRevealEls,
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          stagger: 0.14,
+          ease: 'power3.out',
+          delay: 0.2,
+        }
+      );
+    }
+
+    // ── Section reveals (all .reveal elements outside hero) ──────────────
+    const sections = ['#visao-geral', '#habilidades', '#skins', '#sobre', 'footer'];
+
+    sections.forEach(selector => {
+      const els = document.querySelectorAll(`${selector} .reveal`);
+      if (!els.length) return;
+
+      gsap.fromTo(
+        els,
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.75,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: selector,
+            start: 'top 82%',
+            once: true,
+          },
+        }
+      );
+    });
+
+    // ── Ability cards stagger ─────────────────────────────────────────────
+    const abilityCards = document.querySelectorAll('.ability-card');
+    if (abilityCards.length) {
+      gsap.fromTo(
+        abilityCards,
+        { opacity: 0, y: 40, scale: 0.97 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.6,
+          stagger: 0.12,
+          ease: 'back.out(1.4)',
+          scrollTrigger: {
+            trigger: '#habilidades',
+            start: 'top 75%',
+            once: true,
+          },
+        }
+      );
+    }
+
+    // ── Overview cards stagger ────────────────────────────────────────────
+    const overviewCards = document.querySelectorAll('.overview__card');
+    if (overviewCards.length) {
+      gsap.fromTo(
+        overviewCards,
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.55,
+          stagger: 0.1,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '#visao-geral',
+            start: 'top 78%',
+            once: true,
+          },
+        }
+      );
+    }
+
+    // ── Footer CTA entrance ───────────────────────────────────────────────
+    const footerContent = document.querySelector('.footer__cta-content');
+    if (footerContent) {
+      gsap.fromTo(
+        footerContent,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: 'footer',
+            start: 'top 80%',
+            once: true,
+          },
+        }
+      );
+    }
+
+  } else {
+    // Remove initial opacity for reduced-motion users
+    document.querySelectorAll('.reveal').forEach(el => {
+      (el as HTMLElement).style.opacity = '1';
+      (el as HTMLElement).style.transform = 'none';
+    });
+  }
+</script>
